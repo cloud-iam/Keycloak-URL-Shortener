@@ -104,7 +104,7 @@ You need **Keycloak 26.8.3 or later**, with SMTP configured in the realm (*Realm
 With Docker:
 
 ```dockerfile
-FROM quay.io/keycloak/keycloak:26.8.3
+FROM quay.io/keycloak/keycloak:26.8.4
 COPY keycloak-url-shortener-*.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build --spi-email-sender--provider-default=cloudiam-url-shortener
 ```
@@ -142,7 +142,7 @@ docker run --rm --name keycloak --network shortener-demo -p 8080:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -e KC_SPI_EMAIL_SENDER__PROVIDER_DEFAULT=cloudiam-url-shortener \
   -v "$PWD"/target/keycloak-url-shortener-1.0.0-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-url-shortener.jar \
-  quay.io/keycloak/keycloak:26.8.3 start-dev
+  quay.io/keycloak/keycloak:26.8.4 start-dev
 ```
 
 1. Open http://localhost:8080/admin (`admin` / `admin`) and create a realm `demo`.
