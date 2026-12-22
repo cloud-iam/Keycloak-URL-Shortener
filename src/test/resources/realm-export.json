@@ -1,0 +1,46 @@
+{
+  "realm": "shortener-test",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "smtpServer": {
+    "host": "host.testcontainers.internal",
+    "port": "3025",
+    "from": "noreply@test.com",
+    "fromDisplayName": "Cloud-IAM",
+    "auth": "true",
+    "authType": "basic",
+    "user": "user",
+    "password": "admin",
+    "ssl": "false",
+    "starttls": "false",
+    "debug": "false"
+  },
+  "clients": [
+    {
+      "clientId": "test-webapp",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Alice",
+      "lastName": "Tester",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password"
+        }
+      ]
+    }
+  ]
+}
