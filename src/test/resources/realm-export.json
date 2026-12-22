@@ -41,6 +41,20 @@
           "value": "password"
         }
       ]
+    },
+    {
+      "username": "bob",
+      "email": "bob@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Bob",
+      "lastName": "Tester",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password"
+        }
+      ]
     }
   ]
 }
