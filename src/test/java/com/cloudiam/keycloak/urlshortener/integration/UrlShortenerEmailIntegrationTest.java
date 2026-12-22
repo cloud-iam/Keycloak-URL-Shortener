@@ -135,7 +135,8 @@ class UrlShortenerEmailIntegrationTest {
     @DisplayName("The text and HTML parts carry the same short link, leading to the action link with its full query")
     void htmlAndTextLinksLeadToTheFullActionLink() throws Exception {
         // The reset email's link carries client_id and tab_id, which the HTML part escapes as &amp;
-        triggerForgotPassword("alice");
+        // Another user than the other reset test: Keycloak 26.8.4+ limits reset emails per user
+        triggerForgotPassword("bob");
         assertThat(greenMail.waitForIncomingEmail(10_000, 1)).isTrue();
         String textCode = shortCodeIn(firstEmailPart("text/plain"));
         String htmlCode = shortCodeIn(firstEmailPart("text/html"));
