@@ -1,6 +1,7 @@
 ![Keycloak URL Shortener](.github/assets/banner.png)
 
 [![build](https://github.com/cloud-iam/Keycloak-URL-Shortener/actions/workflows/build.yml/badge.svg)](https://github.com/cloud-iam/Keycloak-URL-Shortener/actions/workflows/build.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cloud-iam/Keycloak-URL-Shortener/badge)](https://scorecard.dev/viewer/?uri=github.com/cloud-iam/Keycloak-URL-Shortener)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![keycloak](https://img.shields.io/badge/Keycloak-26.8.3%2B-4d4d4d)](https://www.keycloak.org)
 
@@ -100,6 +101,8 @@ You need **Keycloak 26.8.3 or later**, with SMTP configured in the realm (*Realm
 2. Copy it into `$KEYCLOAK_HOME/providers/` (`/opt/keycloak/providers/` in the container image).
 3. Make it Keycloak's default email sender (next section), run `kc.sh build` if you use optimized startup, then
    restart Keycloak.
+
+You can verify the source of a jar with `gh attestation verify keycloak-url-shortener-<version>.jar --repo cloud-iam/Keycloak-URL-Shortener`.
 
 With Docker:
 
